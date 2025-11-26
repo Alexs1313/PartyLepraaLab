@@ -10,7 +10,7 @@ const App = () => {
   useEffect(() => {
     setTimeout(() => {
       setIsLoading(true);
-    }, 50);
+    }, 6000);
   }, []);
 
   return (
