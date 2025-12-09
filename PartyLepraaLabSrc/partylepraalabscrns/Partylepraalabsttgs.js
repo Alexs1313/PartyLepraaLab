@@ -50,12 +50,10 @@ const Partylepraalabsttgs = () => {
 
   const shareLepraaLabAboutInfo = async () => {
     await Share.share({
-      message: `Party Lepra Lab is a fun game for a company.
-Add players, choose rounds and complete random tasks: motor, creative or verbal.
-The game counts points and shows who 
-won the party.
-Works offline, without accounts 
-and without ads.`,
+      message:
+        Platform.OS === 'ios'
+          ? `Party Lepra Lab is a fun game for a company. Add players, choose rounds and complete random tasks: motor, creative or verbal. The game counts points and shows who won the party. Works offline, without accounts and without ads.`
+          : `Task Pik Ok is a fun game for a company. Add players, choose rounds and complete random tasks: motor, creative or verbal. The game counts points and shows who won the party. Works offline, without accounts and without ads.`,
     });
   };
 
@@ -76,120 +74,137 @@ and without ads.`,
             <Text style={styles.lepralaabText}>Settings</Text>
           </TouchableOpacity>
 
-          <Image
-            source={require('../../assets/images/lepralabheadim.png')}
-            style={{ borderRadius: 22 }}
-          />
+          {Platform.OS === 'ios' ? (
+            <Image
+              source={require('../../assets/images/lepralabheadim.png')}
+              style={{ borderRadius: 22 }}
+            />
+          ) : (
+            <Image
+              source={require('../../assets/images/lepralabheadim1.png')}
+              style={{ width: 130, height: 120, borderRadius: 22 }}
+            />
+          )}
         </View>
 
-        <View style={styles.lepralaabMusicCont}>
-          <View style={styles.lepralaabImagesWrapp}>
-            <Text style={styles.lepralaabSubtitle}>Background music:</Text>
+        {Platform.OS === 'ios' && (
+          <>
+            <View style={styles.lepralaabMusicCont}>
+              <View style={styles.lepralaabImagesWrapp}>
+                <Text style={styles.lepralaabSubtitle}>Background music:</Text>
 
-            <View style={{ flexDirection: 'row', gap: 12 }}>
-              <TouchableOpacity
-                activeOpacity={0.7}
-                style={[
-                  styles.lepralaabToggleBtnWrapper,
-                  isEnabledLepraaLabMusic
-                    ? { borderColor: '#fff' }
-                    : { borderColor: '#FFFE53' },
-                ]}
-                onPress={() => toggleLepraaLabMusic(!isEnabledLepraaLabMusic)}
-              >
-                <LinearGradient
-                  colors={
-                    isEnabledLepraaLabMusic
-                      ? ['#001205', '#001205']
-                      : ['#144E12', '#2EB42A']
-                  }
-                  style={styles.lepralaabToggleBtn}
-                >
-                  <Text style={styles.lepralaabToggleBtnText}>OFF</Text>
-                </LinearGradient>
-              </TouchableOpacity>
-              <TouchableOpacity
-                activeOpacity={0.7}
-                style={[
-                  styles.lepralaabToggleBtnWrapper,
-                  isEnabledLepraaLabMusic
-                    ? { borderColor: '#FFFE53' }
-                    : { borderColor: '#fff' },
-                ]}
-                onPress={() => toggleLepraaLabMusic(!isEnabledLepraaLabMusic)}
-              >
-                <LinearGradient
-                  colors={
-                    isEnabledLepraaLabMusic
-                      ? ['#144E12', '#2EB42A']
-                      : ['#001205', '#001205']
-                  }
-                  style={styles.lepralaabToggleBtn}
-                >
-                  <Text style={styles.lepralaabToggleBtnText}>ON</Text>
-                </LinearGradient>
-              </TouchableOpacity>
+                <View style={{ flexDirection: 'row', gap: 12 }}>
+                  <TouchableOpacity
+                    activeOpacity={0.7}
+                    style={[
+                      styles.lepralaabToggleBtnWrapper,
+                      isEnabledLepraaLabMusic
+                        ? { borderColor: '#fff' }
+                        : { borderColor: '#FFFE53' },
+                    ]}
+                    onPress={() =>
+                      toggleLepraaLabMusic(!isEnabledLepraaLabMusic)
+                    }
+                  >
+                    <LinearGradient
+                      colors={
+                        isEnabledLepraaLabMusic
+                          ? ['#001205', '#001205']
+                          : ['#144E12', '#2EB42A']
+                      }
+                      style={styles.lepralaabToggleBtn}
+                    >
+                      <Text style={styles.lepralaabToggleBtnText}>OFF</Text>
+                    </LinearGradient>
+                  </TouchableOpacity>
+                  <TouchableOpacity
+                    activeOpacity={0.7}
+                    style={[
+                      styles.lepralaabToggleBtnWrapper,
+                      isEnabledLepraaLabMusic
+                        ? { borderColor: '#FFFE53' }
+                        : { borderColor: '#fff' },
+                    ]}
+                    onPress={() =>
+                      toggleLepraaLabMusic(!isEnabledLepraaLabMusic)
+                    }
+                  >
+                    <LinearGradient
+                      colors={
+                        isEnabledLepraaLabMusic
+                          ? ['#144E12', '#2EB42A']
+                          : ['#001205', '#001205']
+                      }
+                      style={styles.lepralaabToggleBtn}
+                    >
+                      <Text style={styles.lepralaabToggleBtnText}>ON</Text>
+                    </LinearGradient>
+                  </TouchableOpacity>
+                </View>
+              </View>
             </View>
-          </View>
-        </View>
+            <View style={styles.lepralaabMusicCont}>
+              <View style={styles.lepralaabImagesWrapp}>
+                <Text style={styles.lepralaabSubtitle}>Interface sound:</Text>
 
-        <View style={styles.lepralaabMusicCont}>
-          <View style={styles.lepralaabImagesWrapp}>
-            <Text style={styles.lepralaabSubtitle}>Interface sound:</Text>
-
-            <View style={{ flexDirection: 'row', gap: 12 }}>
-              <TouchableOpacity
-                activeOpacity={0.7}
-                style={[
-                  styles.lepralaabToggleBtnWrapper,
-                  isEnabledLepraaLabSound
-                    ? { borderColor: '#fff' }
-                    : { borderColor: '#FFFE53' },
-                ]}
-                onPress={() => toggleLepraaLabSound(!isEnabledLepraaLabSound)}
-              >
-                <LinearGradient
-                  colors={
-                    isEnabledLepraaLabSound
-                      ? ['#001205', '#001205']
-                      : ['#144E12', '#2EB42A']
-                  }
-                  style={[styles.lepralaabToggleBtn]}
-                >
-                  <Text style={styles.lepralaabToggleBtnText}>OFF</Text>
-                </LinearGradient>
-              </TouchableOpacity>
-              <TouchableOpacity
-                activeOpacity={0.7}
-                style={[
-                  styles.lepralaabToggleBtnWrapper,
-                  isEnabledLepraaLabSound
-                    ? { borderColor: '#FFFE53' }
-                    : { borderColor: '#fff' },
-                ]}
-                onPress={() => toggleLepraaLabSound(!isEnabledLepraaLabSound)}
-              >
-                <LinearGradient
-                  colors={
-                    isEnabledLepraaLabSound
-                      ? ['#144E12', '#2EB42A']
-                      : ['#001205', '#001205']
-                  }
-                  style={styles.lepralaabToggleBtn}
-                >
-                  <Text style={styles.lepralaabToggleBtnText}>ON</Text>
-                </LinearGradient>
-              </TouchableOpacity>
+                <View style={{ flexDirection: 'row', gap: 12 }}>
+                  <TouchableOpacity
+                    activeOpacity={0.7}
+                    style={[
+                      styles.lepralaabToggleBtnWrapper,
+                      isEnabledLepraaLabSound
+                        ? { borderColor: '#fff' }
+                        : { borderColor: '#FFFE53' },
+                    ]}
+                    onPress={() =>
+                      toggleLepraaLabSound(!isEnabledLepraaLabSound)
+                    }
+                  >
+                    <LinearGradient
+                      colors={
+                        isEnabledLepraaLabSound
+                          ? ['#001205', '#001205']
+                          : ['#144E12', '#2EB42A']
+                      }
+                      style={[styles.lepralaabToggleBtn]}
+                    >
+                      <Text style={styles.lepralaabToggleBtnText}>OFF</Text>
+                    </LinearGradient>
+                  </TouchableOpacity>
+                  <TouchableOpacity
+                    activeOpacity={0.7}
+                    style={[
+                      styles.lepralaabToggleBtnWrapper,
+                      isEnabledLepraaLabSound
+                        ? { borderColor: '#FFFE53' }
+                        : { borderColor: '#fff' },
+                    ]}
+                    onPress={() =>
+                      toggleLepraaLabSound(!isEnabledLepraaLabSound)
+                    }
+                  >
+                    <LinearGradient
+                      colors={
+                        isEnabledLepraaLabSound
+                          ? ['#144E12', '#2EB42A']
+                          : ['#001205', '#001205']
+                      }
+                      style={styles.lepralaabToggleBtn}
+                    >
+                      <Text style={styles.lepralaabToggleBtnText}>ON</Text>
+                    </LinearGradient>
+                  </TouchableOpacity>
+                </View>
+              </View>
             </View>
-          </View>
-        </View>
+          </>
+        )}
 
         <Text style={styles.lepralaabTitleAbout}>ABOUT THE APP</Text>
         <Text style={styles.lepralaabSubtitleAbout}>
-          Party Lepra Lab is a fun game for a company. Add players, choose
-          rounds and complete random tasks: motor, creative or verbal. The game
-          counts points and shows who won the party. Works offline, without
-          accounts and without ads.
+          {Platform.OS === 'ios'
+            ? `Party Lepra Lab is a fun game for a company. Add players, choose rounds and complete random tasks: motor, creative or verbal. The game counts points and shows who won the party. Works offline, without accounts and without ads.`
+            : `Task Pik Ok is a fun game for a company. Add players, choose rounds and complete random tasks: motor, creative or verbal. The game counts points and shows who won the party. Works offline, without accounts and without ads.`}
         </Text>
         <Partylepraalabbutton
           onPress={shareLepraaLabAboutInfo}

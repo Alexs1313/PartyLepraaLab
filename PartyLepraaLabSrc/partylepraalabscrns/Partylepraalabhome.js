@@ -133,22 +133,41 @@ const Partylepraalabhome = () => {
     <Partylepraalablayout>
       <View style={styles.lepralaabContainer}>
         <View style={styles.lepralaabHeader}>
-          <View style={{ paddingLeft: 20, width: '60%', gap: 9 }}>
+          <View style={{ paddingLeft: 15, width: '60%', gap: 3 }}>
             <Text style={styles.lepralaabText}>Cheers, team!</Text>
             <Text style={styles.lepralaabSubtitle}>
               Ready for some party mayhem?
             </Text>
           </View>
-          <Image
-            source={require('../../assets/images/lepralabheadim.png')}
-            style={{ borderRadius: 22 }}
-          />
+          {Platform.OS === 'ios' ? (
+            <Image
+              source={require('../../assets/images/lepralabheadim.png')}
+              style={{ borderRadius: 22 }}
+            />
+          ) : (
+            <Image
+              source={require('../../assets/images/lepralabheadim1.png')}
+              style={{ width: 130, height: 120, borderRadius: 22 }}
+            />
+          )}
         </View>
 
-        <Image
-          source={require('../../assets/images/lepralabhomeicon.png')}
-          style={{ marginBottom: 50 }}
-        />
+        {Platform.OS === 'ios' ? (
+          <Image
+            source={require('../../assets/images/lepralabhomeicon.png')}
+            style={{ marginBottom: 50 }}
+          />
+        ) : (
+          <Image
+            source={require('../../assets/images/icon.png')}
+            style={{
+              marginBottom: 50,
+              width: 178,
+              height: 178,
+              borderRadius: 42,
+            }}
+          />
+        )}
 
         <View style={styles.lepralaabBottomSheet}>
           <Partylepraalabbutton
@@ -186,12 +205,12 @@ const styles = StyleSheet.create({
     gap: 24,
   },
   lepralaabText: {
-    fontSize: 28,
+    fontSize: 23,
     color: '#FFFFFF',
     fontFamily: lepraaLabFont,
   },
   lepralaabSubtitle: {
-    fontSize: 16,
+    fontSize: 15,
     color: '#FFFFFF',
     fontFamily: 'Montserrat-Regular',
   },

@@ -57,9 +57,10 @@ const Partylepraalabbutton = ({
 
 const styles = StyleSheet.create({
   lepralaabBtnText: {
-    fontSize: 32,
+    fontSize: 30,
     color: '#FFFE53',
     fontFamily: lepraaLabFont,
+    textAlign: 'center',
   },
 });
 

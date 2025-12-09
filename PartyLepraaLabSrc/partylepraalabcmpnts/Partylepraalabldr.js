@@ -1,6 +1,6 @@
 import React from 'react';
 import { WebView } from 'react-native-webview';
-import { View, StyleSheet, Image } from 'react-native';
+import { View, StyleSheet, Image, Platform } from 'react-native';
 import Partylepraalablayout from './Partylepraalablayout';
 import { partylepraalabloaderhtml } from '../partylepraalabcnsts/partylepraalabloaderhtml';
 
@@ -8,10 +8,22 @@ const Partylepraalabldr = () => {
   return (
     <Partylepraalablayout>
       <View style={styles.winnetagolfcont}>
-        <Image
-          source={require('../../assets/images/lepralabldr.png')}
-          style={{ bottom: 45 }}
-        />
+        {Platform.OS === 'ios' ? (
+          <Image
+            source={require('../../assets/images/lepralabldr.png')}
+            style={{ bottom: 45 }}
+          />
+        ) : (
+          <Image
+            source={require('../../assets/images/icon.png')}
+            style={{
+              marginBottom: 50,
+              width: 289,
+              height: 289,
+              borderRadius: 42,
+            }}
+          />
+        )}
       </View>
 
       <View style={styles.winnetagolfwrap}>

@@ -162,10 +162,17 @@ const Partylepraalabgmpl = () => {
               <Text style={styles.partyLepraaLabText}>Add players</Text>
             </TouchableOpacity>
 
-            <Image
-              source={require('../../assets/images/lepralabheadim.png')}
-              style={{ borderRadius: 22 }}
-            />
+            {Platform.OS === 'ios' ? (
+              <Image
+                source={require('../../assets/images/lepralabheadim.png')}
+                style={{ borderRadius: 22 }}
+              />
+            ) : (
+              <Image
+                source={require('../../assets/images/lepralabheadim1.png')}
+                style={{ width: 130, height: 120, borderRadius: 22 }}
+              />
+            )}
           </View>
 
           <View style={styles.partyLepraaLabChooseCnt}>
@@ -331,9 +338,17 @@ const Partylepraalabgmpl = () => {
             <View
               style={{ flexDirection: 'row', gap: 20, alignItems: 'center' }}
             >
-              <Image
-                source={require('../../assets/images/lepralabheadim.png')}
-              />
+              {Platform.OS === 'ios' ? (
+                <Image
+                  source={require('../../assets/images/lepralabheadim.png')}
+                  style={{ borderRadius: 22 }}
+                />
+              ) : (
+                <Image
+                  source={require('../../assets/images/lepralabheadim1.png')}
+                  style={{ width: 130, height: 120 }}
+                />
+              )}
               <Image source={icon} />
             </View>
           </View>
@@ -341,7 +356,7 @@ const Partylepraalabgmpl = () => {
           <Partylepraalabbutton
             onPress={partyLepraaLabSuccess}
             btnTitle={'Nice, next player'}
-            btnWidth={305}
+            btnWidth={307}
           />
 
           <View style={{ height: 16 }} />
@@ -467,10 +482,11 @@ const styles = StyleSheet.create({
   partyLepraaLabBackBtnWrapp: {
     flexDirection: 'row',
     alignItems: 'center',
+    width: '50%',
     gap: 12,
   },
   partyLepraaLabText: {
-    fontSize: 28,
+    fontSize: 26,
     color: '#FFFFFF',
     fontFamily: partyLepraaLabFont,
   },
@@ -630,6 +646,7 @@ const styles = StyleSheet.create({
     fontSize: 32,
     marginBottom: 20,
     fontFamily: partyLepraaLabFont,
+    textAlign: 'center',
   },
   partyLepraaLabResultPlayer: {
     color: '#FFFE53',

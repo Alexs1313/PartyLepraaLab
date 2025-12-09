@@ -5,7 +5,6 @@ import {
   Dimensions,
   Image,
   Platform,
-  ScrollView,
   Share,
   StyleSheet,
   Text,
@@ -58,32 +57,29 @@ After all rounds are completed, the program shows the winner of the party.`,
             <Text style={styles.lepralaabText}>Game rules</Text>
           </TouchableOpacity>
 
-          <Image
-            source={require('../../assets/images/lepralabheadim.png')}
-            style={{ borderRadius: 22 }}
-          />
+          {Platform.OS === 'ios' ? (
+            <Image
+              source={require('../../assets/images/lepralabheadim.png')}
+              style={{ borderRadius: 22 }}
+            />
+          ) : (
+            <Image
+              source={require('../../assets/images/lepralabheadim1.png')}
+              style={{ width: 130, height: 120, borderRadius: 22 }}
+            />
+          )}
         </View>
 
         <View style={styles.lepralaabBottomSheet}>
-          <ScrollView
-            contentContainerStyle={{ gap: 24, flexGrow: 1 }}
-            showsVerticalScrollIndicator={false}
-          >
-            <View style={styles.lepralaabImagesWrapp}>
-              <Image
-                source={require('../../assets/images/lepralabrules1.png')}
-              />
-              <Image
-                source={require('../../assets/images/lepralabrules2.png')}
-              />
-              <Image
-                source={require('../../assets/images/lepralabrules3.png')}
-              />
-            </View>
+          <View style={styles.lepralaabImagesWrapp}>
+            <Image source={require('../../assets/images/lepralabrules1.png')} />
+            <Image source={require('../../assets/images/lepralabrules2.png')} />
+            <Image source={require('../../assets/images/lepralabrules3.png')} />
+          </View>
 
-            <Text
-              style={styles.lepralaabSubtitle}
-            >{`Add players - enter the names of all participants.
+          <Text
+            style={styles.lepralaabSubtitle}
+          >{`Add players - enter the names of all participants.
 
 Choose the number of rounds - from 10 to 30.
 
@@ -97,12 +93,11 @@ The application selects the player and shows the task that he must complete.
 For the completed task, the player receives 1 point.
 
 After all rounds are completed, the program shows the winner of the party.`}</Text>
-            <Partylepraalabbutton
-              onPress={shareLepraaLabRules}
-              btnTitle={'SHARE RULES'}
-            />
-            <View style={{ height: 20 }} />
-          </ScrollView>
+          <Partylepraalabbutton
+            onPress={shareLepraaLabRules}
+            btnTitle={'SHARE RULES'}
+          />
+          <View style={{ height: 20 }} />
         </View>
       </View>
     </Partylepraalablayout>
@@ -123,7 +118,6 @@ const styles = StyleSheet.create({
     paddingTop: 30,
     width: '100%',
     gap: 24,
-    height: '65%',
   },
   lepralaabText: {
     fontSize: 28,
@@ -131,7 +125,7 @@ const styles = StyleSheet.create({
     fontFamily: lepraaLabFont,
   },
   lepralaabSubtitle: {
-    fontSize: 16,
+    fontSize: 15,
     color: '#FFFFFF',
     fontFamily: 'Montserrat-Regular',
   },
@@ -154,6 +148,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 12,
+    width: '50%',
   },
   lepralaabImagesWrapp: {
     flexDirection: 'row',

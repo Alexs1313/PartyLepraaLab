@@ -15,7 +15,16 @@ const Partylepraalabwlcm = () => {
     <Partylepraalablayout>
       <View style={styles.lepralaabContainer}>
         {currLepraaLabSlide === 0 ? (
-          <Image source={require('../../assets/images/lepralabon1.png')} />
+          <>
+            {Platform.OS === 'ios' ? (
+              <Image source={require('../../assets/images/lepralabon1.png')} />
+            ) : (
+              <Image
+                source={require('../../assets/images/lepralabheadim1.png')}
+                style={{ width: 330, height: 320 }}
+              />
+            )}
+          </>
         ) : currLepraaLabSlide === 1 ? (
           <>
             <View style={{ flexDirection: 'row', gap: 40 }}>
@@ -45,7 +54,10 @@ three types of tasks`
           </Text>
           <Text style={styles.lepralaabSubtitle}>
             {currLepraaLabSlide === 0
-              ? `Party Lepra Lab is a fun game for a company.
+              ? Platform.OS === 'ios'
+                ? `Party Lepra Lab is a fun game for a company.
+Add players and get ready for random tasks.`
+                : `Task Pik Ok is a fun game for a company.
 Add players and get ready for random tasks.`
               : currLepraaLabSlide === 1
               ? `Green clover - motor
